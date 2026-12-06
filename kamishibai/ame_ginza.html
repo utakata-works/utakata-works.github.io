@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>紙芝居　雨の銀座、柳の下</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0d0f14;color:#e9e4d8;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#stage{position:relative;height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column}
+#pic{flex:1 1 auto;min-height:0;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.slide.on{opacity:1}
+.slide svg{width:100%;height:100%;display:block}
+#narr{flex:0 0 auto;padding:16px 20px 12px;min-height:150px;background:#0d0f14;border-top:1px solid #2a2d36}
+#narr p{font-size:17px;line-height:1.95;letter-spacing:.04em}
+#bar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 14px 14px;background:#0d0f14}
+button{white-space:nowrap;font:inherit;color:#e9e4d8;background:#1b1e27;border:1px solid #3a3e4a;border-radius:20px;padding:9px 11px;font-size:13px}
+button:active{background:#2b2f3b}
+#dots{display:flex;gap:7px}
+#dots i{width:7px;height:7px;border-radius:50%;background:#3a3e4a;display:block}
+#dots i.on{background:#d8b26a}
+.rain line{stroke:#8fa4c4;stroke-width:1.3;opacity:.55;animation:fall .9s linear infinite}
+.rain line:nth-child(3n){animation-duration:.7s}
+.rain line:nth-child(3n+1){animation-duration:1.1s}
+@keyframes fall{from{transform:translateY(-60px)}to{transform:translateY(520px)}}
+.sway{animation:sway 5s ease-in-out infinite;transform-origin:top center}
+@keyframes sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+.small{font-size:12px;opacity:.6;margin-top:6px}
+
+.slide{background:#0d0f14}
+.slide{display:flex;align-items:center;justify-content:center;container-type:size}
+.fr{position:relative;width:min(100cqw,calc(100cqh*.8058));aspect-ratio:900/1117;flex:none}
+.slide img{width:100%;height:100%;object-fit:fill;display:block}
+.ttl{position:absolute;left:0;right:0;top:0;padding:28px 20px 60px;text-align:center;background:linear-gradient(#0d0f14d9,#0d0f1400)}
+.t1{color:#d8b26a;font-size:14px;letter-spacing:.5em;text-indent:.5em}
+.t2{color:#f4eedd;font-size:34px;line-height:1.35;letter-spacing:.12em;margin-top:10px;text-shadow:0 2px 12px #000}
+.t3{color:#aeb6c6;font-size:12px;letter-spacing:.3em;margin-top:12px}
+
+#bgm{position:absolute;top:10px;right:10px;z-index:5;width:40px;height:40px;border-radius:50%;padding:0;font-size:18px;line-height:38px;text-align:center;background:#0d0f14b3;border:1px solid #5a5f6e;color:#e9e4d8}
+#bgm.on{color:#d8b26a;border-color:#d8b26a}
+
+#fsb{position:absolute;top:10px;left:10px;z-index:5;height:40px;border-radius:20px;padding:0 14px;font-size:13px;background:#0d0f14b3;border:1px solid #5a5f6e;color:#e9e4d8}
+#recb{position:absolute;top:10px;left:92px;z-index:5;height:40px;border-radius:20px;padding:0 14px;font-size:13px;background:#0d0f14b3;border:1px solid #5a5f6e;color:#e9e4d8}
+.rec #bar,.rec #bgm,.rec #recb,.rec #fsb,.rec .small{display:none}
+.rec #narr{padding-bottom:24px}
+#cd{position:absolute;inset:0;z-index:9;display:none;align-items:center;justify-content:center;font-size:96px;color:#f4eedd;background:#0d0f14cc}
+</style>
+</head>
+<body>
+<div id="stage">
+<div id="pic"><button id="bgm" aria-label="BGM">♪</button><button id="fsb">全画面</button><button id="recb">録画モード</button><div id="cd"></div>
+
+<div class="slide on" data-n="0"><div class="fr"><img src="ginza_1.jpg" alt=""><div class="ttl"><div class="t1">古稀庵綺譚</div><div class="t2">雨の銀座、<br>柳の下</div><div class="t3">大正十三年、六月　夜</div></div></div></div>
+<div class="slide" data-n="1"><div class="fr"><img src="ginza_2.jpg" alt=""></div></div>
+<div class="slide" data-n="2"><div class="fr"><img src="ginza_3.jpg" alt=""></div></div>
+<div class="slide" data-n="3"><div class="fr"><img src="ginza_4.jpg" alt=""></div></div>
+</div>
+<div id="narr"><p id="np"></p><div class="small" id="sm"></div></div>
+<div id="bar">
+<button id="prev">戻る</button>
+<div id="dots"><i></i><i></i><i></i><i></i></div>
+<button id="speak">読み上げ</button>
+<button id="auto">自動再生</button>
+<button id="next">次へ</button>
+</div>
+</div>
+<script>
+var T=[
+["古稀庵綺譚。雨の銀座、柳の下。","大正十三年、六月。震災から九か月がたった夜の、ほんの一場面です。",""],
+["夜の十時を過ぎて、雨が降りだしました。","二条は、窓の内側の曇りを、布で拭いていました。通りの向こうの柳の下に、托鉢の僧が一人、立っています。網代笠を深くかぶり、墨染の衣が雨に濡れていました。胸の奥で、知らない歌の上の句が、ひとりでに浮かびます。",""],
+["二条は、布を置きました。番傘を一本抜いて、雨の通りに出ます。","笠の上に、傘を差しかけました。笠の下から、僧がわずかに顔を上げます。二条は、手の甲で口元を隠して、笑いました。「来ちゃった」。雨の音だけが、傘の上で続きました。",""],
+["僧は、深く一礼しました。傘の下から一歩出て、雨の中を歩きだします。振り返りません。鈴が一つ、遠くで鳴りました。","二条は、追いませんでした。追わなくても、また会えると、なぜだか分かっていたのです。","創作です。義清、二条とも、作中の転生者という設定の人物です。"]
+];
+var gen=0;var i=0,slides=document.querySelectorAll('.slide'),dots=document.querySelectorAll('#dots i'),np=document.getElementById('np'),sm=document.getElementById('sm');
+function show(n){
+ if(n<0||n>=T.length)return;i=n;
+ slides.forEach(function(s,k){s.classList.toggle('on',k===n)});
+ dots.forEach(function(d,k){d.classList.toggle('on',k===n)});
+ np.innerHTML=T[n][0]+(T[n][1]?'<br><span style="opacity:.85">'+T[n][1]+'</span>':'');
+ sm.textContent=T[n][2];
+ gen++;try{speechSynthesis.cancel()}catch(e){}setSp(false,false);
+ try{duck(false)}catch(e){}
+}
+var SUP=('speechSynthesis' in window)&&(typeof window.SpeechSynthesisUtterance!=='undefined');
+var auto=false;
+(function(){var done=false;function warm(){if(done)return;done=true;try{if(!SUP)return;speechSynthesis.getVoices();var u=new SpeechSynthesisUtterance('あ');u.lang='ja-JP';u.volume=0;u.rate=2;speechSynthesis.speak(u);}catch(e){}
+['pointerdown','touchstart','keydown'].forEach(function(t){document.removeEventListener(t,warm,true)})}
+['pointerdown','touchstart','keydown'].forEach(function(t){document.addEventListener(t,warm,true)})})();
+var READ=[['雨音','あまおと'],['銀座の方','ぎんざのほう'],['滲','にじ'],['義清','よしきよ'],['逢坂','おうさか'],['熱田社','あつたしゃ'],['寵愛','ちょうあい'],['境涯','きょうがい'],['古稀庵','こきあん'],['後深草院','ごふかくさいん'],['托鉢','たくはつ'],['網代笠','あじろがさ'],['墨染','すみぞめ'],['番傘','ばんがさ'],['鋏','はさみ'],['断髪','だんぱつ'],['石畳','いしだたみ'],['提灯','ちょうちん'],['直筆','じきひつ']];
+function yomi(s){READ.forEach(function(r){s=s.split(r[0]).join(r[1])});return s}
+var spk=false,pzd=false,sK=0;
+function setSp(a,b){spk=a;pzd=b;var e=document.getElementById('speak');if(e)e.textContent=b?'再開':(a?'一時停止':'読み上げ')}
+function speakNow(from){
+ if(!SUP){sm.textContent='この画面では音声が使えません。ChromeかEdgeで直接開いてね。';return;}
+ var my=++gen;
+ var chunks=[];yomi(T[i][0]+T[i][1]).split(/(?<=[。、])/).filter(function(s){return s.trim()}).forEach(function(p){if(chunks.length&&chunks[chunks.length-1].length<5)chunks[chunks.length-1]+=p;else chunks.push(p)});
+ var k=(typeof from==='number'&&from>0&&from<chunks.length)?from:0;
+ setSp(true,false);
+ function play(){
+  if(my!==gen)return;
+  if(k>=chunks.length){duck(false);setSp(false,false);if(auto){setTimeout(function(){if(my!==gen)return;if(i<T.length-1){show(i+1);setTimeout(speakNow,900)}else{auto=false;ab.textContent='自動再生';setTimeout(recEnd,2500)}},900)}return;}
+  duck(true);sK=k;
+  var u=new SpeechSynthesisUtterance(chunks[k]);
+  u.lang='ja-JP';u.rate=1.0;
+  u.onend=function(){k++;play()};
+  u.onerror=function(ev){if(my!==gen)return;if(ev.error==='canceled'||ev.error==='interrupted')return;sm.textContent='音声エラー('+ev.error+')。メディア音量と日本語の音声合成を確認してね。'};
+  speechSynthesis.speak(u);
+ }
+ try{speechSynthesis.cancel()}catch(e){}
+ setTimeout(function(){if(my!==gen)return;try{speechSynthesis.resume()}catch(e){}play()},80);
+}
+function stopSpeak(){duck(false);gen++;try{speechSynthesis.cancel()}catch(e){}setSp(false,false)}
+function pauseSpeak(){gen++;try{speechSynthesis.cancel()}catch(e){}duck(false);setSp(true,true)}
+document.getElementById('prev').onclick=function(){auto=false;ab.textContent='自動再生';show(i-1)};
+document.getElementById('next').onclick=function(){auto=false;ab.textContent='自動再生';show(i+1)};
+document.getElementById('speak').onclick=function(){if(spk&&!pzd){pauseSpeak()}else if(pzd){speakNow(sK)}else{auto=false;ab.textContent='自動再生';speakNow(0)}};
+var ab=document.getElementById('auto');
+ab.onclick=function(){if(auto){auto=false;ab.textContent='自動再生';stopSpeak()}else{auto=true;ab.textContent='停止';speakNow()}};
+document.getElementById('pic').onclick=function(){if(recOn)return;show(i+1)};
+var x0=null;
+document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50){show(d<0?i+1:i-1)}x0=null},{passive:true});
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
+
+var rgN=null,mode=0,ac=null,master=null,pluckT=null,bgmOn=false,srcs=[];
+function bgmStart(){
+ var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+ if(!ac){
+  ac=new AC();master=ac.createGain();master.gain.value=0;master.connect(ac.destination);
+  var len=ac.sampleRate*3,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);
+  var last=0;for(var k=0;k<len;k++){var w=Math.random()*2-1;last=(last+.02*w)/1.02;d[k]=last*3.2;}
+  var n=ac.createBufferSource();n.buffer=buf;n.loop=true;
+  var hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=180;
+  var lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1500;
+  var rg=ac.createGain();rg.gain.value=.16;rgN=rg;
+  n.connect(hp);hp.connect(lp);lp.connect(rg);rg.connect(master);n.start();
+  [[110,.08],[164.81,.06],[220,.04]].forEach(function(f){
+   var o=ac.createOscillator();o.type='sine';o.frequency.value=f[0];
+   var g=ac.createGain();g.gain.value=f[1];
+   var l=ac.createOscillator();l.frequency.value=.07+Math.random()*.05;
+   var lg=ac.createGain();lg.gain.value=f[1]*.6;l.connect(lg);lg.connect(g.gain);
+   o.connect(g);g.connect(master);o.start();l.start();
+  });
+ }
+ try{var ub=ac.createBuffer(1,1,22050),us=ac.createBufferSource();us.buffer=ub;us.connect(ac.destination);us.start(0)}catch(e){}
+ if(ac.state==='suspended')ac.resume();
+ setTimeout(function(){if(ac.state!=='running')sm.textContent='BGM: '+ac.state+'（動いていません。ブラウザで直接開いてね）'},800);
+ master.gain.cancelScheduledValues(ac.currentTime);
+ master.gain.setTargetAtTime(.8,ac.currentTime,1.0);
+ var sc=[329.63,349.23,440,493.88,523.25,659.25,880];
+ function pluck(){
+  if(!bgmOn)return;
+  var f=sc[Math.floor(Math.random()*sc.length)],t=ac.currentTime;
+  var o=ac.createOscillator();o.type='triangle';o.frequency.value=f;
+  var g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.01);g.gain.exponentialRampToValueAtTime(.0008,t+3);
+  var lf=ac.createBiquadFilter();lf.type='lowpass';lf.frequency.value=1800;
+  o.connect(lf);lf.connect(g);g.connect(master);o.start(t);o.stop(t+3.2);
+  pluckT=setTimeout(pluck,3500+Math.random()*5000);
+ }
+ bgmOn=true;clearTimeout(pluckT);pluckT=setTimeout(pluck,1800);
+ return true;
+}
+function bgmStop(){
+ bgmOn=false;clearTimeout(pluckT);
+ if(ac){master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(0,ac.currentTime,.5);setTimeout(function(){if(!bgmOn&&ac)ac.suspend()},1800)}
+}
+var duckOn=false;
+function duck(on){duckOn=on;if(ac&&bgmOn){master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(on?.35:.8,ac.currentTime,.4)}}
+var bb=document.getElementById('bgm');
+bb.onclick=function(e){
+ e.stopPropagation();
+ if(mode===0){ // 雨+琴
+  if(bgmStart()){mode=1;bb.classList.add('on');bb.textContent='♪';sm.textContent='BGM：雨と琴'}else sm.textContent='この画面ではBGMが使えません。';
+ }else if(mode===1){ // 琴のみ
+  mode=2;bb.textContent='琴';if(rgN)rgN.gain.setTargetAtTime(0,ac.currentTime,.6);sm.textContent='BGM：琴だけ';
+ }else{ // 切
+  mode=0;bb.textContent='♪';bb.classList.remove('on');bgmStop();sm.textContent='BGM：切';
+  setTimeout(function(){if(rgN&&ac)rgN.gain.value=.16},2000);
+ }
+};
+document.addEventListener('visibilitychange',function(){if(document.hidden&&ac)ac.suspend();else if(bgmOn&&ac)ac.resume()});
+
+var recOn=false,recTimers=[],recArmed=false;
+function recEnd(){
+ recArmed=false;if(!recOn)return;recOn=false;
+ recTimers.forEach(clearTimeout);recTimers=[];
+ document.getElementById('stage').classList.remove('rec');
+ document.getElementById('cd').style.display='none';
+ try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
+}
+function recStart(){
+ try{var de=document.documentElement;(de.requestFullscreen||de.webkitRequestFullscreen||function(){}).call(de)}catch(e){}
+ if(bgmOn){bgmStop();bb.classList.remove('on');bb.textContent='♪';mode=0}
+ auto=false;ab.textContent='自動再生';stopSpeak();show(0);
+ recOn=true;document.getElementById('stage').classList.add('rec');
+ try{if(SUP){var wu=new SpeechSynthesisUtterance('あ');wu.lang='ja-JP';wu.volume=0;wu.rate=2;speechSynthesis.speak(wu)}}catch(e){}
+ recArmed=true; // 全画面にして待機。録画を始めてから、画面を一度タップすると開始する
+}
+document.addEventListener('click',function(){if(recArmed&&recOn){recArmed=false;setTimeout(function(){auto=true;speakNow()},250)}});
+document.getElementById('fsb').onclick=function(e){e.stopPropagation();try{if(document.fullscreenElement){document.exitFullscreen()}else{var de=document.documentElement;(de.requestFullscreen||de.webkitRequestFullscreen).call(de)}}catch(x){}};
+document.getElementById('recb').onclick=function(e){e.stopPropagation();recStart()};
+document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&recOn){stopSpeak();auto=false;recEnd()}});
+show(0);
+</script>
+</body>
+</html>
