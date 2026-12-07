@@ -1,0 +1,17 @@
+<svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe0e6"/><stop offset=".55" stop-color="#f3ead2"/><stop offset="1" stop-color="#d9d3c0"/></linearGradient></defs>
+<rect width="400" height="520" fill="url(#ga)"/>
+<circle cx="90" cy="120" r="46" fill="#fff4d6" opacity=".85"/>
+<g fill="#2a3a2c"><path d="M300,330 q-10,-120 16,-190 l14,5 q-22,60 -10,185z"/><path d="M322,170 q-70,-20 -118,16 q56,-4 112,22z"/><path d="M328,120 q-40,-48 -112,-26 q64,6 108,40z"/><path d="M334,100 q50,-40 88,-6 q-48,4 -84,32z"/></g>
+<path d="M0,330 H400" stroke="#8a8a78" stroke-width="3"/>
+<g fill="#6f6a58"><rect x="0" y="318" width="400" height="12" opacity=".35"/></g>
+<g stroke="#4a3d28" stroke-width="5" fill="none"><path d="M0,300 H260"/><path d="M0,330 H260"/>
+<path d="M20,290 V345 M60,290 V345 M100,290 V345 M140,290 V345 M180,290 V345 M220,290 V345 M258,290 V345"/></g>
+<path d="M170,520 L205,350 L235,350 L330,520 Z" fill="#8c8f94"/>
+<g stroke="#6a6d72" stroke-width="2" fill="none"><path d="M180,470 H300 M190,430 H280 M198,395 H262"/></g>
+<path d="M0,350 H400 V520 H0 Z" fill="#c9cfc4" opacity=".55"/>
+<path d="M170,520 L205,350 L235,350 L330,520 Z" fill="#8c8f94"/>
+<g stroke="#6a6d72" stroke-width="2" fill="none"><path d="M180,470 H300 M190,430 H280 M198,395 H262"/></g>
+<g fill="#fff" opacity=".7"><circle cx="40" cy="400" r="3"/><circle cx="120" cy="450" r="3"/><circle cx="350" cy="410" r="3"/><circle cx="70" cy="490" r="3"/><circle cx="360" cy="480" r="3"/></g>
+<g><g transform="translate(70,470) scale(1.0)"><path d="M-26,0 L-18,-120 Q0,-132 18,-120 L26,0 Z" fill="#17141a"/><path d="M-20,0 L-14,-112 Q0,-120 14,-112 L20,0 Z" fill="#e8e0cf"/><circle cx="0" cy="-142" r="17" fill="#17141a"/><circle cx="-6" cy="-165" r="9" fill="#17141a"/></g><rect x="40" y="395" width="52" height="8" rx="2" fill="#6b4a2c"/><rect x="48" y="387" width="14" height="8" fill="#c4452f"/><rect x="66" y="387" width="14" height="8" fill="#e8dcc0"/></g>
+</svg>

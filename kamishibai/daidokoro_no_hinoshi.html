@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>紙芝居　台所の火のし</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0d0f14;color:#e9e4d8;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#stage{position:relative;height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column}
+#pic{flex:1 1 auto;min-height:0;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.slide.on{opacity:1}
+.slide svg{width:100%;height:100%;display:block}
+#narr{flex:0 0 auto;padding:16px 20px 12px;min-height:150px;background:#0d0f14;border-top:1px solid #2a2d36}
+#narr p{font-size:17px;line-height:1.95;letter-spacing:.04em}
+#bar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 14px 14px;background:#0d0f14}
+button{white-space:nowrap;font:inherit;color:#e9e4d8;background:#1b1e27;border:1px solid #3a3e4a;border-radius:20px;padding:9px 11px;font-size:13px}
+button:active{background:#2b2f3b}
+#dots{display:flex;gap:7px}
+#dots i{width:7px;height:7px;border-radius:50%;background:#3a3e4a;display:block}
+#dots i.on{background:#d8b26a}
+.rain line{stroke:#8fa4c4;stroke-width:1.3;opacity:.55;animation:fall .9s linear infinite}
+.rain line:nth-child(3n){animation-duration:.7s}
+.rain line:nth-child(3n+1){animation-duration:1.1s}
+@keyframes fall{from{transform:translateY(-60px)}to{transform:translateY(520px)}}
+.sway{animation:sway 5s ease-in-out infinite;transform-origin:top center}
+@keyframes sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+.small{font-size:12px;opacity:.6;margin-top:6px}
+.endl{display:inline-block;margin-top:8px;font-size:15px;color:#d8b26a;letter-spacing:.12em}
+
+.slide{background:#0d0f14}
+.slide img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 50%}
+.slide.on img{animation:kb 22s ease-out forwards}
+.slide.on img.zoom{animation:kbz 22s ease-out forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+@keyframes kbz{from{transform:scale(1.25)}to{transform:scale(1.4)}}
+.ttl{position:absolute;left:0;right:0;top:0;padding:64px 20px 90px;text-align:center;background:linear-gradient(#0d0f14d9,#0d0f1400)}
+.t1{color:#d8b26a;font-size:14px;letter-spacing:.5em;text-indent:.5em;text-shadow:0 1px 8px #000,0 0 3px #000}
+.t2{color:#f4eedd;font-size:34px;line-height:1.35;letter-spacing:.12em;margin-top:10px;text-shadow:0 2px 12px #000}
+.t3{color:#f4eedd;font-size:13px;letter-spacing:.3em;margin-top:12px;text-shadow:0 1px 8px #000,0 0 3px #000}
+
+#bgm{position:absolute;top:10px;right:10px;z-index:5;width:40px;height:40px;border-radius:50%;padding:0;font-size:18px;line-height:38px;text-align:center;background:#0d0f14b3;border:1px solid #5a5f6e;color:#e9e4d8}
+#bgm.on{color:#d8b26a;border-color:#d8b26a}
+
+#fsb{position:absolute;top:10px;left:10px;z-index:5;height:40px;border-radius:20px;padding:0 14px;font-size:13px;background:#0d0f14b3;border:1px solid #5a5f6e;color:#e9e4d8}
+#recb{position:absolute;top:10px;left:92px;z-index:5;height:40px;border-radius:20px;padding:0 14px;font-size:13px;background:#0d0f14b3;border:1px solid #5a5f6e;color:#e9e4d8}
+.rec #bar,.rec #bgm,.rec #recb,.rec #fsb,.rec .small{display:none}
+#stage.rec{padding-bottom:16vh}
+.rec #narr{padding-bottom:14px;min-height:0}
+#cap{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:60px 22px 20px;text-align:center;font-size:21px;line-height:1.6;letter-spacing:.08em;color:#f4eedd;text-shadow:0 1px 8px #000,0 0 3px #000;background:linear-gradient(#0d0f1400,#0d0f14d0);pointer-events:none;opacity:0;transition:opacity .6s;text-wrap:balance}
+#cap.on{opacity:1}
+#cd{position:absolute;inset:0;z-index:9;display:none;align-items:center;justify-content:center;font-size:96px;color:#f4eedd;background:#0d0f14cc}
+.pic{position:absolute;inset:0;overflow:hidden;transform-origin:50% 60%}
+.slide.on .pic{animation:kb 22s ease-out forwards}
+.slide.on .pic.z{animation:kbz2 22s ease-out forwards}
+@keyframes kbz2{from{transform:scale(1.12)}to{transform:scale(1.3)}}
+</style>
+</head>
+<body>
+<div id="stage">
+<div id="pic"><button id="bgm" aria-label="BGM">♪</button><button id="fsb">全画面</button><button id="recb">録画モード</button><div id="cd"></div><div id="cap"></div>
+
+<div class="slide on" data-n="0"><div class="pic"><svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="gk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2118"/><stop offset="1" stop-color="#150f0b"/></linearGradient>
+<radialGradient id="gm" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#ff9a4a" stop-opacity=".6"/><stop offset="1" stop-color="#ff9a4a" stop-opacity="0"/></radialGradient>
+<radialGradient id="gl2" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#ffd890" stop-opacity=".5"/><stop offset="1" stop-color="#ffd890" stop-opacity="0"/></radialGradient></defs>
+<rect width="400" height="520" fill="url(#gk)"/>
+<rect x="0" y="380" width="400" height="140" fill="#1e150d"/>
+<path d="M0,380 H400" stroke="#4a3623" stroke-width="3"/>
+<g fill="#0e0a07"><path d="M20,250 h120 v130 h-120z"/><path d="M12,250 H148 L132,222 H28 Z"/></g>
+<ellipse cx="80" cy="340" rx="60" ry="26" fill="url(#gm)"/><rect x="50" y="332" width="60" height="10" rx="4" fill="#ff8a3c" opacity=".85"/>
+<rect x="190" y="150" width="130" height="10" fill="#3a2a1e"/><rect x="190" y="150" width="6" height="60" fill="#3a2a1e"/>
+<g fill="#120d09"><path d="M215,150 l20,-26 h26 l8,26z"/><rect x="214" y="120" width="10" height="30"/></g>
+<rect x="150" y="60" width="30" height="40" rx="4" fill="#f6e6bf" opacity=".9"/><ellipse cx="165" cy="80" rx="90" ry="80" fill="url(#gl2)"/>
+<g><g transform="translate(300,470) scale(1.1)"><path d="M-26,0 L-18,-120 Q0,-132 18,-120 L26,0 Z" fill="#120d0f"/><circle cx="0" cy="-142" r="17" fill="#120d0f"/><circle cx="-6" cy="-165" r="9" fill="#120d0f"/></g><g transform="translate(300,470) scale(1.1)"><rect x="18" y="-104" width="40" height="16" fill="#e8dcc0"/><rect x="42" y="-112" width="22" height="22" rx="3" fill="#3a2a1e"/></g></g>
+<g transform="translate(170,430)"><path d="M-22,0 q-2,-64 14,-82 q22,-14 44,0 q16,18 12,82z" fill="#17141a"/>
+<circle cx="8" cy="-100" r="17" fill="#17141a"/>
+<path d="M-12,-86 q18,12 38,0" stroke="#233a7a" stroke-width="7" fill="none"/></g>
+</svg></div><div class="ttl"><div class="t1">古稀庵綺譚</div><div class="t2">台所の火のし</div><div class="t3">大正のはじめ、冬の夜</div></div></div><div class="slide" data-n="1"><div class="pic z"><svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="gk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2118"/><stop offset="1" stop-color="#150f0b"/></linearGradient>
+<radialGradient id="gm" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#ff9a4a" stop-opacity=".6"/><stop offset="1" stop-color="#ff9a4a" stop-opacity="0"/></radialGradient>
+<radialGradient id="gl2" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#ffd890" stop-opacity=".5"/><stop offset="1" stop-color="#ffd890" stop-opacity="0"/></radialGradient></defs>
+<rect width="400" height="520" fill="url(#gk)"/>
+<rect x="0" y="380" width="400" height="140" fill="#1e150d"/>
+<path d="M0,380 H400" stroke="#4a3623" stroke-width="3"/>
+<g fill="#0e0a07"><path d="M20,250 h120 v130 h-120z"/><path d="M12,250 H148 L132,222 H28 Z"/></g>
+<ellipse cx="80" cy="340" rx="60" ry="26" fill="url(#gm)"/><rect x="50" y="332" width="60" height="10" rx="4" fill="#ff8a3c" opacity=".85"/>
+<rect x="190" y="150" width="130" height="10" fill="#3a2a1e"/><rect x="190" y="150" width="6" height="60" fill="#3a2a1e"/>
+<g fill="#120d09"><path d="M215,150 l20,-26 h26 l8,26z"/><rect x="214" y="120" width="10" height="30"/></g>
+<rect x="150" y="60" width="30" height="40" rx="4" fill="#f6e6bf" opacity=".9"/><ellipse cx="165" cy="80" rx="90" ry="80" fill="url(#gl2)"/>
+<g><g transform="translate(300,470) scale(1.1)"><path d="M-26,0 L-18,-120 Q0,-132 18,-120 L26,0 Z" fill="#120d0f"/><circle cx="0" cy="-142" r="17" fill="#120d0f"/><circle cx="-6" cy="-165" r="9" fill="#120d0f"/></g><g transform="translate(300,470) scale(1.1)"><rect x="18" y="-104" width="40" height="16" fill="#e8dcc0"/><rect x="42" y="-112" width="22" height="22" rx="3" fill="#3a2a1e"/></g></g>
+<g transform="translate(170,430)"><path d="M-22,0 q-2,-64 14,-82 q22,-14 44,0 q16,18 12,82z" fill="#17141a"/>
+<circle cx="8" cy="-100" r="17" fill="#17141a"/>
+<path d="M-12,-86 q18,12 38,0" stroke="#233a7a" stroke-width="7" fill="none"/></g>
+</svg></div></div><div class="slide" data-n="2"><div class="pic"><svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="gk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2118"/><stop offset="1" stop-color="#150f0b"/></linearGradient>
+<radialGradient id="gm" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#ff9a4a" stop-opacity=".6"/><stop offset="1" stop-color="#ff9a4a" stop-opacity="0"/></radialGradient>
+<radialGradient id="gl2" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#ffd890" stop-opacity=".5"/><stop offset="1" stop-color="#ffd890" stop-opacity="0"/></radialGradient></defs>
+<rect width="400" height="520" fill="url(#gk)"/>
+<rect x="0" y="380" width="400" height="140" fill="#1e150d"/>
+<path d="M0,380 H400" stroke="#4a3623" stroke-width="3"/>
+<g fill="#0e0a07"><path d="M20,250 h120 v130 h-120z"/><path d="M12,250 H148 L132,222 H28 Z"/></g>
+<ellipse cx="80" cy="340" rx="60" ry="26" fill="url(#gm)"/><rect x="50" y="332" width="60" height="10" rx="4" fill="#ff8a3c" opacity=".85"/>
+<rect x="190" y="150" width="130" height="10" fill="#3a2a1e"/><rect x="190" y="150" width="6" height="60" fill="#3a2a1e"/>
+<g fill="#120d09"><path d="M215,150 l20,-26 h26 l8,26z"/><rect x="214" y="120" width="10" height="30"/></g>
+<rect x="150" y="60" width="30" height="40" rx="4" fill="#f6e6bf" opacity=".9"/><ellipse cx="165" cy="80" rx="90" ry="80" fill="url(#gl2)"/>
+<g><g transform="translate(300,470) scale(1.1)"><path d="M-26,0 L-18,-120 Q0,-132 18,-120 L26,0 Z" fill="#120d0f"/><circle cx="0" cy="-142" r="17" fill="#120d0f"/><circle cx="-6" cy="-165" r="9" fill="#120d0f"/></g><g transform="translate(300,470) scale(1.1)"><rect x="18" y="-104" width="40" height="16" fill="#e8dcc0"/><rect x="42" y="-112" width="22" height="22" rx="3" fill="#3a2a1e"/></g></g>
+<g transform="translate(170,430)"><path d="M-22,0 q-2,-64 14,-82 q22,-14 44,0 q16,18 12,82z" fill="#17141a"/>
+<circle cx="8" cy="-100" r="17" fill="#17141a"/>
+<path d="M-12,-86 q18,12 38,0" stroke="#233a7a" stroke-width="7" fill="none"/></g>
+</svg></div></div><div class="slide" data-n="3"><div class="pic z"><svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="gk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2118"/><stop offset="1" stop-color="#150f0b"/></linearGradient>
+<radialGradient id="gm" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#ff9a4a" stop-opacity=".6"/><stop offset="1" stop-color="#ff9a4a" stop-opacity="0"/></radialGradient>
+<radialGradient id="gl2" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#ffd890" stop-opacity=".5"/><stop offset="1" stop-color="#ffd890" stop-opacity="0"/></radialGradient></defs>
+<rect width="400" height="520" fill="url(#gk)"/>
+<rect x="0" y="380" width="400" height="140" fill="#1e150d"/>
+<path d="M0,380 H400" stroke="#4a3623" stroke-width="3"/>
+<g fill="#0e0a07"><path d="M20,250 h120 v130 h-120z"/><path d="M12,250 H148 L132,222 H28 Z"/></g>
+<ellipse cx="80" cy="340" rx="60" ry="26" fill="url(#gm)"/><rect x="50" y="332" width="60" height="10" rx="4" fill="#ff8a3c" opacity=".85"/>
+<rect x="190" y="150" width="130" height="10" fill="#3a2a1e"/><rect x="190" y="150" width="6" height="60" fill="#3a2a1e"/>
+<g fill="#120d09"><path d="M215,150 l20,-26 h26 l8,26z"/><rect x="214" y="120" width="10" height="30"/></g>
+<rect x="150" y="60" width="30" height="40" rx="4" fill="#f6e6bf" opacity=".9"/><ellipse cx="165" cy="80" rx="90" ry="80" fill="url(#gl2)"/>
+<g><g transform="translate(300,470) scale(1.1)"><path d="M-26,0 L-18,-120 Q0,-132 18,-120 L26,0 Z" fill="#120d0f"/><circle cx="0" cy="-142" r="17" fill="#120d0f"/><circle cx="-6" cy="-165" r="9" fill="#120d0f"/></g><g transform="translate(300,470) scale(1.1)"><rect x="18" y="-104" width="40" height="16" fill="#e8dcc0"/><rect x="42" y="-112" width="22" height="22" rx="3" fill="#3a2a1e"/></g></g>
+<g transform="translate(170,430)"><path d="M-22,0 q-2,-64 14,-82 q22,-14 44,0 q16,18 12,82z" fill="#17141a"/>
+<circle cx="8" cy="-100" r="17" fill="#17141a"/>
+<path d="M-12,-86 q18,12 38,0" stroke="#233a7a" stroke-width="7" fill="none"/></g>
+</svg></div></div><div class="slide" data-n="4"><div class="pic"><svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241b14"/><stop offset="1" stop-color="#110c09"/></linearGradient>
+<radialGradient id="gw2" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#ffd890" stop-opacity=".5"/><stop offset="1" stop-color="#ffd890" stop-opacity="0"/></radialGradient></defs>
+<rect width="400" height="520" fill="url(#gw)"/>
+<ellipse cx="260" cy="300" rx="150" ry="130" fill="url(#gw2)"/>
+<rect x="240" y="150" width="14" height="40" fill="#f6e6bf"/><path d="M247,150 q-6,-18 0,-28" stroke="#ffd890" stroke-width="4" fill="none"/>
+<rect x="0" y="400" width="400" height="120" fill="#1a120b"/>
+<path d="M0,400 H400" stroke="#4a3623" stroke-width="3"/>
+<g transform="translate(250,448)"><ellipse cx="0" cy="8" rx="82" ry="12" fill="#0b0805"/>
+<path d="M-80,-60 L-70,6 Q0,24 70,6 L80,-60 Z" fill="#6b4a2c"/><ellipse cx="0" cy="-60" rx="80" ry="12" fill="#e9e2d0"/>
+<path d="M-40,-62 q20,-8 44,0 q22,6 36,-2" stroke="#fff" stroke-width="4" fill="none" opacity=".6"/><rect x="-6" y="-70" width="30" height="8" fill="#233a7a" opacity=".85"/></g>
+<g transform="translate(110,470)"><path d="M-30,0 q-10,-30 6,-52 q26,-14 52,0 q16,22 6,52z" fill="#17141a"/>
+<circle cx="4" cy="-70" r="17" fill="#17141a"/><path d="M-12,-56 q16,12 34,0" stroke="#233a7a" stroke-width="7" fill="none"/></g>
+</svg></div></div><div class="slide" data-n="5"><div class="pic"><svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="gmm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd6e4"/><stop offset=".6" stop-color="#f6ecd2"/><stop offset="1" stop-color="#d7cfb8"/></linearGradient></defs>
+<rect width="400" height="520" fill="url(#gmm)"/>
+<circle cx="300" cy="110" r="42" fill="#fff4d6" opacity=".9"/>
+<rect x="0" y="400" width="400" height="120" fill="#5a5238"/>
+<path d="M0,400 H400" stroke="#2a3a2c" stroke-width="4"/>
+<g fill="#26331f"><path d="M70,400 q-10,-110 14,-160 l12,5 q-18,50 -8,155z"/><path d="M88,260 q-50,-14 -80,10 q40,-2 76,14z"/><path d="M92,226 q-20,-30 -70,-14 q44,4 66,26z"/></g>
+<g transform="translate(250,450)"><path d="M-30,0 q-4,-58 16,-76 q20,-14 40,0 q16,18 14,76z" fill="#17141a"/>
+<circle cx="6" cy="-98" r="17" fill="#17141a"/><path d="M-8,-84 q16,12 34,0" stroke="#233a7a" stroke-width="7" fill="none"/></g>
+<g><g transform="translate(150,470) scale(1.05)"><path d="M-26,0 L-18,-120 Q0,-132 18,-120 L26,0 Z" fill="#17141a"/><path d="M-20,0 L-14,-112 Q0,-120 14,-112 L20,0 Z" fill="#e8e0cf"/><circle cx="0" cy="-142" r="17" fill="#17141a"/><circle cx="-6" cy="-165" r="9" fill="#17141a"/></g><g transform="translate(150,470) scale(1.05)"><path d="M-6,-100 l30,12 -8,34 -30,-10z" fill="#233a7a"/><path d="M6,-82 h6" stroke="#e8dcc0" stroke-width="3"/></g></g>
+<g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"><path d="M340,300 q-12,-30 0,-60 t0,-60"/></g>
+<rect x="326" y="300" width="28" height="100" fill="#3a2d22"/>
+</svg></div></div><div class="slide" data-n="6"><div class="pic z"><svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="gmm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd6e4"/><stop offset=".6" stop-color="#f6ecd2"/><stop offset="1" stop-color="#d7cfb8"/></linearGradient></defs>
+<rect width="400" height="520" fill="url(#gmm)"/>
+<circle cx="300" cy="110" r="42" fill="#fff4d6" opacity=".9"/>
+<rect x="0" y="400" width="400" height="120" fill="#5a5238"/>
+<path d="M0,400 H400" stroke="#2a3a2c" stroke-width="4"/>
+<g fill="#26331f"><path d="M70,400 q-10,-110 14,-160 l12,5 q-18,50 -8,155z"/><path d="M88,260 q-50,-14 -80,10 q40,-2 76,14z"/><path d="M92,226 q-20,-30 -70,-14 q44,4 66,26z"/></g>
+<g transform="translate(250,450)"><path d="M-30,0 q-4,-58 16,-76 q20,-14 40,0 q16,18 14,76z" fill="#17141a"/>
+<circle cx="6" cy="-98" r="17" fill="#17141a"/><path d="M-8,-84 q16,12 34,0" stroke="#233a7a" stroke-width="7" fill="none"/></g>
+<g><g transform="translate(150,470) scale(1.05)"><path d="M-26,0 L-18,-120 Q0,-132 18,-120 L26,0 Z" fill="#17141a"/><path d="M-20,0 L-14,-112 Q0,-120 14,-112 L20,0 Z" fill="#e8e0cf"/><circle cx="0" cy="-142" r="17" fill="#17141a"/><circle cx="-6" cy="-165" r="9" fill="#17141a"/></g><g transform="translate(150,470) scale(1.05)"><path d="M-6,-100 l30,12 -8,34 -30,-10z" fill="#233a7a"/><path d="M6,-82 h6" stroke="#e8dcc0" stroke-width="3"/></g></g>
+<g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"><path d="M340,300 q-12,-30 0,-60 t0,-60"/></g>
+<rect x="326" y="300" width="28" height="100" fill="#3a2d22"/>
+</svg></div></div><div class="slide" data-n="7"><div class="pic"><svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="gmm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd6e4"/><stop offset=".6" stop-color="#f6ecd2"/><stop offset="1" stop-color="#d7cfb8"/></linearGradient></defs>
+<rect width="400" height="520" fill="url(#gmm)"/>
+<circle cx="300" cy="110" r="42" fill="#fff4d6" opacity=".9"/>
+<rect x="0" y="400" width="400" height="120" fill="#5a5238"/>
+<path d="M0,400 H400" stroke="#2a3a2c" stroke-width="4"/>
+<g fill="#26331f"><path d="M70,400 q-10,-110 14,-160 l12,5 q-18,50 -8,155z"/><path d="M88,260 q-50,-14 -80,10 q40,-2 76,14z"/><path d="M92,226 q-20,-30 -70,-14 q44,4 66,26z"/></g>
+<g transform="translate(250,450)"><path d="M-30,0 q-4,-58 16,-76 q20,-14 40,0 q16,18 14,76z" fill="#17141a"/>
+<circle cx="6" cy="-98" r="17" fill="#17141a"/><path d="M-8,-84 q16,12 34,0" stroke="#233a7a" stroke-width="7" fill="none"/></g>
+<g><g transform="translate(150,470) scale(1.05)"><path d="M-26,0 L-18,-120 Q0,-132 18,-120 L26,0 Z" fill="#17141a"/><path d="M-20,0 L-14,-112 Q0,-120 14,-112 L20,0 Z" fill="#e8e0cf"/><circle cx="0" cy="-142" r="17" fill="#17141a"/><circle cx="-6" cy="-165" r="9" fill="#17141a"/></g><g transform="translate(150,470) scale(1.05)"><path d="M-6,-100 l30,12 -8,34 -30,-10z" fill="#233a7a"/><path d="M6,-82 h6" stroke="#e8dcc0" stroke-width="3"/></g></g>
+<g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"><path d="M340,300 q-12,-30 0,-60 t0,-60"/></g>
+<rect x="326" y="300" width="28" height="100" fill="#3a2d22"/>
+</svg></div></div></div>
+<div id="narr"><p id="np"></p><div class="small" id="sm"></div></div>
+<div id="bar">
+<button id="prev">戻る</button>
+<div id="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<button id="speak">読み上げ</button>
+<button id="auto">自動再生</button>
+<button id="next">次へ</button>
+</div>
+</div>
+<script>
+var IMG=[];
+var T=[["", "その晩、古稀庵の台所は、釜の火が落ちたあとのぬくもりだけが残っていた。", "創作を含む小品です。原稿は古稀庵リーダーの「台所の火のし」。絵はクーちゃんが描いた切り絵風。"], ["", "与吉は勝手口の戸を、猫の足で開けた。手には例の手拭い。これを明日の朝、おたけに返す。ただ返すのでは、どうにも気がすまない。皺を伸ばして、ぴんとさせて、返したい。火のしは流しの横の棚にある。炭を入れて布に当てる、あの鉄の道具だ。手を伸ばした、その時。", "【創作】与吉・おたけ・おとしは架空。"], ["", "「何してんだい、庭師が」。女中頭のおとしさんが、半纏の前をかき合わせて立っていた。手に味噌樽のふた。目が、与吉の手の中の紺の布をはっきり見ている。", ""], ["", "「いえ、あの、松の脂が」「脂？」「手拭いに、脂が、付きまして」。おとしさんは、手拭いを引ったくった。灯りにかざした。端に縫い取りの「た」。与吉の顔が、みるみる炭のように赤くなった。「脂はね、水じゃ落ちないよ。米のとぎ汁だ。あんた、四度目になるけど覚悟しな」。", ""], ["", "とぎ汁に浸けられた手拭いを、与吉は夜中の洗い桶の前で、正座して見張った。おとしさんは何も言わず、あくびを一つして、奥へ引っ込んだ。去りぎわに、肩が笑っていた。", ""], ["", "朝、手拭いは返った。ただ、よく洗い過ぎて少し縮んでいた。「た」の字が、ほんのり引きつれている。おたけはそれを両手で受け取って、広げて、縮んだ「た」をしばらく見た。", ""], ["", "「あらまあ。痩せましたね」「……すんません」「いいんです。わたしも、痩せたような気がしてましたから」。意味が分からず、与吉は松のほうを向いた。枝は、もう切るところがないほど短くなっていた。", ""], ["", "縁側の三好は、その背中を帳面に写して、一行だけ足した。「与吉、手拭ひを返す。松、これ以上切れず」。台所の煙突から、朝の湯気が一すじ、まっすぐ空へ昇っていた。史実を足場にした創作です。", "【骨格】山縣は大正のはじめ、小田原の古稀庵に暮らしていた。【創作】この場面は全編創作。"]];
+var gen=0;var i=0,slides=document.querySelectorAll('.slide'),dots=document.querySelectorAll('#dots i'),np=document.getElementById('np'),sm=document.getElementById('sm');
+function show(n){
+ if(n<0||n>=T.length)return;i=n;
+ slides.forEach(function(s,k){s.classList.toggle('on',k===n)});
+ dots.forEach(function(d,k){d.classList.toggle('on',k===n)});
+ np.innerHTML=T[n][1];
+ var cp=document.getElementById('cap');cp.textContent=T[n][0];cp.classList.toggle('on',!!T[n][0]);
+ sm.textContent=T[n][2];
+ gen++;try{speechSynthesis.cancel()}catch(e){}setSp(false,false);
+ try{duck(false)}catch(e){}
+}
+var SUP=('speechSynthesis' in window)&&(typeof window.SpeechSynthesisUtterance!=='undefined');
+var auto=false;
+(function(){var done=false;function warm(){if(done)return;done=true;try{if(!SUP)return;speechSynthesis.getVoices();var u=new SpeechSynthesisUtterance('あ');u.lang='ja-JP';u.volume=0;u.rate=2;speechSynthesis.speak(u);}catch(e){}
+['pointerdown','touchstart','keydown'].forEach(function(t){document.removeEventListener(t,warm,true)})}
+['pointerdown','touchstart','keydown'].forEach(function(t){document.addEventListener(t,warm,true)})})();
+var READ=[["雨音", "あまおと"], ["お園", "おその"], ["古稀庵", "こきあん"], ["板橋", "いたばし"], ["早川", "はやかわ"], ["絣", "かすり"], ["角の店", "かどのみせ"], ["石垣の角", "いしがきのかど"], ["上のほう", "うえのほう"], ["道へ", "みちへ"], ["三通", "さんつう"], ["来なく", "こなく"], ["三好", "みよし"], ["法皇", "ほうおう"], ["帳面", "ちょうめん"], ["縁側", "えんがわ"], ["土塀", "どべい"], ["停車場", "ていしゃじょう"], ["一尺", "いっしゃく"], ["煮物", "にもの"], ["門の内", "もんのうち"], ["鈴の音", "すずのね"], ["元老", "げんろう"], ["一声", "ひとこえ"], ["与吉", "よきち"], ["団子", "だんご"], ["割烹着", "かっぽうぎ"], ["笊", "ざる"], ["竹箒", "たけぼうき"], ["二十八", "にじゅうはち"], ["湯呑み", "ゆのみ"], ["串", "くし"], ["鋏", "はさみ"], ["研いで", "といで"], ["障子", "しょうじ"], ["咳払い", "せきばらい"], ["板の間", "いたのま"], ["小田原", "おだわら"], ["景気", "けいき"], ["盆", "ぼん"], ["石畳", "いしだたみ"], ["霜", "しも"], ["昨日の行", "きのうのぎょう"], ["羊羹", "ようかん"], ["竹垣", "たけがき"], ["手拭い", "てぬぐい"], ["手拭ひ", "てぬぐい"], ["紺", "こん"], ["縫って", "ぬって"], ["勝手口", "かってぐち"], ["遠回り", "とおまわり"], ["松", "まつ"], ["火のし", "ひのし"], ["半纏", "はんてん"], ["味噌樽", "みそだる"], ["女中頭", "じょちゅうがしら"], ["おとし", "おとし"], ["脂", "あぶら"], ["米のとぎ汁", "こめのとぎじる"], ["四度目", "よどめ"], ["洗い桶", "あらいおけ"], ["正座", "せいざ"], ["縫い取り", "ぬいとり"], ["皺", "しわ"], ["煙突", "えんとつ"], ["引ったくった", "ひったくった"], ["釜", "かま"], ["炭", "すみ"]];
+function yomi(s){READ.forEach(function(r){s=s.split(r[0]).join(r[1])});return s}
+var QPAUSE=750; // 台詞が続くところの一拍（ミリ秒）
+var spk=false,pzd=false,sK=0;
+function setSp(a,b){spk=a;pzd=b;var e=document.getElementById('speak');if(e)e.textContent=b?'再開':(a?'一時停止':'読み上げ')}
+function speakNow(from){
+ if(!SUP){sm.textContent='この画面では音声が使えません。ChromeかEdgeで直接開いてね。';return;}
+ var my=++gen;
+ var chunks=[];yomi(T[i][1]).split(/(?<=[。、])|(?<=」)(?=「)/).filter(function(s){return s.trim()}).forEach(function(p){if(chunks.length&&chunks[chunks.length-1].length<5)chunks[chunks.length-1]+=p;else chunks.push(p)});
+ var k=(typeof from==='number'&&from>0&&from<chunks.length)?from:0;
+ setSp(true,false);
+ function play(){
+  if(my!==gen)return;
+  if(k>=chunks.length){duck(false);setSp(false,false);if(auto){setTimeout(function(){if(my!==gen)return;if(i<T.length-1){show(i+1);setTimeout(speakNow,900)}else{auto=false;ab.textContent='自動再生';setTimeout(recEnd,2500)}},900)}return;}
+  duck(true);sK=k;
+  var u=new SpeechSynthesisUtterance(chunks[k]);
+  u.lang='ja-JP';u.rate=1.0;
+  u.onend=function(){var cur=chunks[k],nx=chunks[k+1];k++;if(nx&&/」。?$/.test(cur)&&/^「/.test(nx)){var mm=my;setTimeout(function(){if(mm===gen)play()},QPAUSE)}else{play()}};
+  u.onerror=function(ev){if(my!==gen)return;if(ev.error==='canceled'||ev.error==='interrupted')return;sm.textContent='音声エラー('+ev.error+')。メディア音量と日本語の音声合成を確認してね。'};
+  speechSynthesis.speak(u);
+ }
+ try{speechSynthesis.cancel()}catch(e){}
+ setTimeout(function(){if(my!==gen)return;try{speechSynthesis.resume()}catch(e){}play()},80);
+}
+function stopSpeak(){duck(false);gen++;try{speechSynthesis.cancel()}catch(e){}setSp(false,false)}
+function pauseSpeak(){gen++;try{speechSynthesis.cancel()}catch(e){}duck(false);setSp(true,true)}
+document.getElementById('prev').onclick=function(){auto=false;ab.textContent='自動再生';show(i-1)};
+document.getElementById('next').onclick=function(){auto=false;ab.textContent='自動再生';show(i+1)};
+document.getElementById('speak').onclick=function(){if(spk&&!pzd){pauseSpeak()}else if(pzd){speakNow(sK)}else{auto=false;ab.textContent='自動再生';speakNow(0)}};
+var ab=document.getElementById('auto');
+ab.onclick=function(){if(auto){auto=false;ab.textContent='自動再生';stopSpeak()}else{auto=true;ab.textContent='停止';speakNow()}};
+document.getElementById('pic').onclick=function(){if(recOn)return;show(i+1)};
+var x0=null;
+document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50){show(d<0?i+1:i-1)}x0=null},{passive:true});
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
+
+var rgN=null,mode=0,ac=null,master=null,pluckT=null,bgmOn=false,srcs=[];
+function bgmStart(){
+ var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+ if(!ac){
+  ac=new AC();master=ac.createGain();master.gain.value=0;master.connect(ac.destination);
+  var len=ac.sampleRate*3,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);
+  var last=0;for(var k=0;k<len;k++){var w=Math.random()*2-1;last=(last+.02*w)/1.02;d[k]=last*3.2;}
+  var n=ac.createBufferSource();n.buffer=buf;n.loop=true;
+  var hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=180;
+  var lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1500;
+  var rg=ac.createGain();rg.gain.value=0;rgN=rg;
+  n.connect(hp);hp.connect(lp);lp.connect(rg);rg.connect(master);n.start();
+  [[110,.08],[164.81,.06],[220,.04]].forEach(function(f){
+   var o=ac.createOscillator();o.type='sine';o.frequency.value=f[0];
+   var g=ac.createGain();g.gain.value=f[1];
+   var l=ac.createOscillator();l.frequency.value=.07+Math.random()*.05;
+   var lg=ac.createGain();lg.gain.value=f[1]*.6;l.connect(lg);lg.connect(g.gain);
+   o.connect(g);g.connect(master);o.start();l.start();
+  });
+ }
+ try{var ub=ac.createBuffer(1,1,22050),us=ac.createBufferSource();us.buffer=ub;us.connect(ac.destination);us.start(0)}catch(e){}
+ if(ac.state==='suspended')ac.resume();
+ setTimeout(function(){if(ac.state!=='running')sm.textContent='BGM: '+ac.state+'（動いていません。ブラウザで直接開いてね）'},800);
+ master.gain.cancelScheduledValues(ac.currentTime);
+ master.gain.setTargetAtTime(.8,ac.currentTime,1.0);
+ var sc=[329.63,349.23,440,493.88,523.25,659.25,880];
+ function pluck(){
+  if(!bgmOn)return;
+  var f=sc[Math.floor(Math.random()*sc.length)],t=ac.currentTime;
+  var o=ac.createOscillator();o.type='triangle';o.frequency.value=f;
+  var g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.01);g.gain.exponentialRampToValueAtTime(.0008,t+3);
+  var lf=ac.createBiquadFilter();lf.type='lowpass';lf.frequency.value=1800;
+  o.connect(lf);lf.connect(g);g.connect(master);o.start(t);o.stop(t+3.2);
+  pluckT=setTimeout(pluck,3500+Math.random()*5000);
+ }
+ bgmOn=true;clearTimeout(pluckT);pluckT=setTimeout(pluck,1800);
+ return true;
+}
+function bgmStop(){
+ bgmOn=false;clearTimeout(pluckT);
+ if(ac){master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(0,ac.currentTime,.5);setTimeout(function(){if(!bgmOn&&ac)ac.suspend()},1800)}
+}
+var duckOn=false;
+function duck(on){duckOn=on;if(ac&&bgmOn){master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(on?.35:.8,ac.currentTime,.4)}}
+var bb=document.getElementById('bgm');
+bb.onclick=function(e){e.stopPropagation();if(mode===0){if(bgmStart()){mode=1;bb.classList.add('on');bb.textContent='琴';sm.textContent='BGM：琴';}else sm.textContent='この画面ではBGMが使えません。';}else{mode=0;bb.textContent='♪';bb.classList.remove('on');bgmStop();sm.textContent='BGM：切';}};
+document.addEventListener('visibilitychange',function(){if(document.hidden&&ac)ac.suspend();else if(bgmOn&&ac)ac.resume()});
+
+var REC_LEAD=2200; // 録画の頭の間（ミリ秒）。タップから声が出るまで
+var recOn=false,recTimers=[],recArmed=false;
+function recEnd(){
+ recArmed=false;if(!recOn)return;recOn=false;
+ recTimers.forEach(clearTimeout);recTimers=[];
+ document.getElementById('stage').classList.remove('rec');
+ document.getElementById('cd').style.display='none';
+ try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
+}
+function recStart(){
+ try{var de=document.documentElement;(de.requestFullscreen||de.webkitRequestFullscreen||function(){}).call(de)}catch(e){}
+ if(bgmOn){bgmStop();bb.classList.remove('on');bb.textContent='♪';mode=0}
+ auto=false;ab.textContent='自動再生';stopSpeak();show(0);
+ recOn=true;document.getElementById('stage').classList.add('rec');
+ try{if(SUP){var wu=new SpeechSynthesisUtterance('あ');wu.lang='ja-JP';wu.volume=0;wu.rate=2;speechSynthesis.speak(wu)}}catch(e){}
+ recArmed=true; // 全画面にして待機。録画を始めてから、画面を一度タップすると開始する
+}
+document.addEventListener('click',function(){if(recArmed&&recOn){recArmed=false;setTimeout(function(){auto=true;speakNow()},REC_LEAD)}});
+document.getElementById('fsb').onclick=function(e){e.stopPropagation();try{if(document.fullscreenElement){document.exitFullscreen()}else{var de=document.documentElement;(de.requestFullscreen||de.webkitRequestFullscreen).call(de)}}catch(x){}};
+document.getElementById('recb').onclick=function(e){e.stopPropagation();recStart()};
+document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&recOn){stopSpeak();auto=false;recEnd()}});
+show(0);
+</script>
+</body>
+</html>
